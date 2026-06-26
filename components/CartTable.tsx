@@ -13,7 +13,7 @@ export default function CartTable() {
           Your cart is empty
         </p>
         <p className="mt-2 text-on-surface-variant">
-          Browse our products and add items to place an order via WhatsApp.
+          Browse our products and add items to place an order.
         </p>
       </div>
     );

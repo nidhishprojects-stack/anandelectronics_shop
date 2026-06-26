@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
+import ShopMap from "@/components/ShopMap";
 import { getFeaturedProducts } from "@/lib/products";
 import { SHOP_INFO } from "@/lib/types";
 
@@ -150,6 +151,23 @@ export default function HomePage() {
           <p className="mt-4 text-xs text-on-surface-variant">
             We respect your privacy. Unsubscribe at any time.
           </p>
+        </div>
+      </section>
+
+      <section className="container-main py-section-xl">
+        <div className="text-center">
+          <h2 className="font-headline text-3xl font-bold text-primary">
+            Find Us
+          </h2>
+          <p className="mt-3 text-on-surface-variant">
+            Visit Anand Electronics in Madurai, Tamil Nadu
+          </p>
+          <p className="mt-1 text-sm text-on-surface-variant">
+            📍 {SHOP_INFO.name}, {SHOP_INFO.location} · 📞 {SHOP_INFO.phone}
+          </p>
+        </div>
+        <div className="mt-8">
+          <ShopMap />
         </div>
       </section>
     </>

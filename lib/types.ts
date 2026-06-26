@@ -20,6 +20,7 @@ export interface Product {
   priceUnit: PriceUnit;
   category: Category;
   inStock: boolean;
+  image?: string;
 }
 
 export const FEATURED_PRODUCT_IDS = [7, 10, 14, 31];

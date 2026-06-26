@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/products";
 import { getCategoryIcon } from "@/lib/utils";
@@ -28,8 +29,20 @@ export default function ProductCard({
     return (
       <article className="card flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-surface-container-low text-2xl">
-            {getCategoryIcon(product.category)}
+          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-surface-container-low">
+            {product.image ? (
+              <Image
+                alt={product.name}
+                className="object-cover"
+                fill
+                sizes="64px"
+                src={product.image}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-2xl">
+                {getCategoryIcon(product.category)}
+              </div>
+            )}
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-on-surface-variant">
@@ -61,8 +74,20 @@ export default function ProductCard({
         </span>
       )}
 
-      <div className="flex aspect-square items-center justify-center bg-surface-container-low text-5xl">
-        {getCategoryIcon(product.category)}
+      <div className="relative aspect-square overflow-hidden bg-surface-container-low">
+        {product.image ? (
+          <Image
+            alt={product.name}
+            className="object-cover transition-transform duration-300 hover:scale-105"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            src={product.image}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-5xl">
+            {getCategoryIcon(product.category)}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">

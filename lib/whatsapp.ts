@@ -8,9 +8,19 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface DeliveryDetails {
+  fullName?: string;
+  phone?: string;
+  email?: string;
+  address?: string;
+  buildingNumber?: string;
+}
+
 export interface WhatsAppOrderOptions {
   customerName?: string;
   notes?: string;
+  delivery?: DeliveryDetails;
+  paymentRef?: string;
 }
 
 export function buildWhatsAppMessage(
@@ -30,19 +40,32 @@ export function buildWhatsAppMessage(
   const sections = [
     "Hello Anand Electronics,",
     "",
-    "I would like to enquire/order:",
+    "I would like to place an order:",
     "",
     ...lines,
     "",
     `Estimated total: ${formatInr(subtotal)}`,
   ];
 
-  if (options.customerName?.trim()) {
-    sections.push("", `Name: ${options.customerName.trim()}`);
+  // Delivery details
+  const { delivery } = options;
+  if (delivery) {
+    sections.push("", "── Delivery Details ──");
+    if (delivery.fullName) sections.push(`Name: ${delivery.fullName}`);
+    if (delivery.phone) sections.push(`Phone: ${delivery.phone}`);
+    if (delivery.email) sections.push(`Email: ${delivery.email}`);
+    if (delivery.buildingNumber)
+      sections.push(`Building/House: ${delivery.buildingNumber}`);
+    if (delivery.address) sections.push(`Address: ${delivery.address}`);
+  }
+
+  if (options.paymentRef) {
+    sections.push("", `Payment Reference: ${options.paymentRef}`);
+    sections.push("Payment Status: ✓ Paid Online");
   }
 
   if (options.notes?.trim()) {
-    sections.push(`Notes: ${options.notes.trim()}`);
+    sections.push("", `Notes: ${options.notes.trim()}`);
   }
 
   sections.push("", "Thank you!");

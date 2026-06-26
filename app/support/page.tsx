@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ShopMap from "@/components/ShopMap";
 import { SHOP_INFO } from "@/lib/types";
 
 const standards = [
@@ -113,29 +114,8 @@ export default function SupportPage() {
           </div>
         </div>
 
-        <div className="card overflow-hidden p-4">
-          <div className="relative min-h-[320px] overflow-hidden rounded-lg bg-[linear-gradient(135deg,#eef6f6_0%,#ffffff_45%,#edf2f7_100%)]">
-            <svg
-              aria-label="Stylized map showing Anand Electronics in Madurai"
-              className="h-full w-full"
-              viewBox="0 0 600 400"
-            >
-              <path d="M40 120H560" stroke="#cbd5e0" strokeWidth="8" />
-              <path d="M40 220H560" stroke="#2c7a7b" strokeWidth="10" />
-              <path d="M40 320H560" stroke="#718096" strokeWidth="8" />
-              <path d="M120 40V360" stroke="#cbd5e0" strokeWidth="8" />
-              <path d="M300 40V360" stroke="#718096" strokeWidth="8" />
-              <path d="M480 40V360" stroke="#cbd5e0" strokeWidth="8" />
-              <circle cx="300" cy="220" fill="#1a202c" r="28" />
-              <circle cx="300" cy="220" fill="#ffffff" r="10" />
-              <text fill="#1a202c" fontSize="18" fontWeight="700" x="250" y="170">
-                HEADQUARTERS
-              </text>
-              <text fill="#718096" fontSize="14" x="250" y="280">
-                MADURAI
-              </text>
-            </svg>
-          </div>
+        <div className="card overflow-hidden">
+          <ShopMap />
         </div>
       </section>
     </>
